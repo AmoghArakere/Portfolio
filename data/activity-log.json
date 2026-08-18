@@ -1,6 +1,62 @@
 {
   "entries": [
     {
+      "id": "ac63f351-4bfa-4c2a-b60e-ec6cc6dd454b",
+      "createdAt": "2026-09-12T00:00:00.000Z",
+      "date": "2026-09-12",
+      "type": "watched",
+      "title": "How Instagram Scaled Postgres to 2 Billion Users",
+      "url": "https://youtu.be/YLoYcwnqVzM"
+    },
+    {
+      "id": "a3e43459-dcdd-47b0-b498-ae1781aba7e5",
+      "createdAt": "2026-09-11T00:00:00.000Z",
+      "date": "2026-09-11",
+      "type": "watched",
+      "title": "Testing for Backend Engineers: mocks, TDD and coverage",
+      "url": "https://youtu.be/HgVrfHX92y4"
+    },
+    {
+      "id": "532711b5-d548-4b60-9f31-4518133ecf28",
+      "createdAt": "2026-09-10T08:09:55.081Z",
+      "date": "2026-09-10",
+      "type": "read",
+      "title": "Bloom Filters",
+      "url": "https://arpitbhayani.me/blogs/bloom-filters"
+    },
+    {
+      "id": "0be39c98-9604-40d5-a2b3-4b278acca55a",
+      "createdAt": "2026-09-08T08:43:03.806Z",
+      "date": "2026-09-08",
+      "type": "watched",
+      "title": "How do microSD Cards Store 2 TB in such a TINY space?",
+      "url": "https://youtu.be/9kM3mnxrMMM"
+    },
+    {
+      "id": "7b0acd52-ad3b-44f7-8eca-05bee2fc1aa5",
+      "createdAt": "2026-08-25T05:21:19.177Z",
+      "date": "2026-08-25",
+      "type": "watched",
+      "title": "This Is What Running a $2B AI Startup Looks Like",
+      "url": "https://youtu.be/fhs7voB2eJQ"
+    },
+    {
+      "id": "35d4cae7-34aa-464d-82d7-fa224efb026d",
+      "createdAt": "2026-08-20T00:00:00.000Z",
+      "date": "2026-08-20",
+      "type": "watched",
+      "title": "MCP vs API: Why traditional APIs are failing AI agents",
+      "url": "https://youtu.be/185XGEMefgc"
+    },
+    {
+      "id": "6af7ab91-8fa2-4194-9dc7-e999491fb967",
+      "createdAt": "2026-08-19T11:07:15.572Z",
+      "date": "2026-08-19",
+      "type": "watched",
+      "title": "7 Cryptography Concepts EVERY Developer Should Know",
+      "url": "https://youtu.be/NuyzuNBFWxQ"
+    },
+    {
       "id": "c03b0f2d-3120-4cb2-ad85-666e9b23283f",
       "createdAt": "2026-08-19T00:00:00.000Z",
       "date": "2026-08-19",
