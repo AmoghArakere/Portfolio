@@ -1,6 +1,46 @@
 {
   "entries": [
     {
+      "id": "79ca3508-71dc-4882-b0f4-f336bbd15d10",
+      "createdAt": "2026-11-02T15:20:59.871Z",
+      "date": "2026-11-02",
+      "type": "read",
+      "title": "Bloom Filters",
+      "url": "https://samwho.dev/bloom-filters"
+    },
+    {
+      "id": "60af7340-0d89-4dca-8b35-2a1db4e1b4a3",
+      "createdAt": "2026-09-21T06:41:08.247Z",
+      "date": "2026-09-21",
+      "type": "watched",
+      "title": "After Genius: The Tim Cook Era",
+      "url": "https://youtu.be/IR5rTZMsdIE"
+    },
+    {
+      "id": "a4a18b00-98f8-41ca-b417-fa047db529b6",
+      "createdAt": "2026-09-19T13:17:35.705Z",
+      "date": "2026-09-19",
+      "type": "read",
+      "title": "Closed-Loop Cooling Explained",
+      "url": "https://about.fb.com/news/2026/08/closed-loop-cooling-explained-the-plumbing-behind-metas-ai/"
+    },
+    {
+      "id": "5bca24be-d3a2-42ca-be42-aa291cad09cd",
+      "createdAt": "2026-09-17T11:09:52.399Z",
+      "date": "2026-09-17",
+      "type": "building",
+      "title": "xUnit : Unit Testing Framework",
+      "detail": "Explored xUnit and created a small project to practice writing and running unit tests in .NET."
+    },
+    {
+      "id": "dfe13c49-4e08-4cd0-b5e0-2154e96f68f7",
+      "createdAt": "2026-09-13T18:25:47.667Z",
+      "date": "2026-09-13",
+      "type": "watched",
+      "title": "How macOS works",
+      "url": "https://youtu.be/UKr5KDHXBVc"
+    },
+    {
       "id": "ac63f351-4bfa-4c2a-b60e-ec6cc6dd454b",
       "createdAt": "2026-09-12T00:00:00.000Z",
       "date": "2026-09-12",
