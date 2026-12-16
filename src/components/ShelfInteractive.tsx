@@ -7,6 +7,7 @@ import {
   type ShelfInteractiveItem,
 } from "@/data/shelfInteractive";
 import { getCategoryTheme, getSpineFaceStyle } from "@/lib/shelfSpineStyle";
+import { track } from "@/lib/analytics";
 
 const shelfReaderFrames = [
   "/shelf/mot-1.png",
@@ -350,6 +351,7 @@ export default function ShelfInteractive() {
                     selected={isSel || paperTooltip === `${section.id}-${idx}`}
                     onSelect={() => {
                       if (item.type === "paper") {
+                        track("shelf_item_open", { type: item.type, title: item.title });
                         if (item.url) {
                           window.open(item.url, "_blank", "noopener,noreferrer");
                         }
@@ -359,6 +361,7 @@ export default function ShelfInteractive() {
                         return;
                       }
                       if (item.type === "blog") {
+                        track("shelf_item_open", { type: item.type, title: item.title });
                         if (item.url) {
                           window.open(item.url, "_blank", "noopener,noreferrer");
                         }
@@ -368,6 +371,7 @@ export default function ShelfInteractive() {
                         return;
                       }
                       if (item.type === "video") {
+                        track("shelf_item_open", { type: item.type, title: item.title });
                         if (item.url) {
                           window.open(item.url, "_blank", "noopener,noreferrer");
                         }
@@ -378,11 +382,14 @@ export default function ShelfInteractive() {
                       }
                       setPaperTooltip(null);
                       setPaperTooltipCard(null);
-                      setSel((prev) =>
-                        prev?.sectionId === section.id && prev.index === idx
-                          ? null
-                          : { sectionId: section.id, index: idx },
-                      );
+                      setSel((prev) => {
+                        const closing =
+                          prev?.sectionId === section.id && prev.index === idx;
+                        if (!closing) {
+                          track("shelf_item_open", { type: item.type, title: item.title });
+                        }
+                        return closing ? null : { sectionId: section.id, index: idx };
+                      });
                     }}
                     onMouseEnter={(event) => {
                       if (

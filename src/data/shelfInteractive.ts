@@ -438,6 +438,18 @@ export const shelfInteractiveSections: ShelfInteractiveSection[] = [
         desc: "Guide to LLM inference in production — GPU hardware, quantization, serving frameworks, and deployment at scale.",
         tags: ["inference", "llms", "production"],
       },
+      {
+        type: "book",
+        title: "Evals for AI Engineers",
+        sub: "Shreya Shankar, Hamel Husain",
+        color: "#b44a1c",
+        cover: "/books/evals-for-ai-engineers.webp",
+        url: "https://ai-evals.com/",
+        h: 205,
+        w: 45,
+        desc: "Practical guide to systematically measuring and improving AI applications — error analysis, automated evaluators, and monitoring LLMs in production.",
+        tags: ["evals", "ai", "llms", "production"],
+      },
     ],
   },
   {
