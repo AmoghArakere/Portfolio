@@ -81,15 +81,14 @@ export default function HomeWelcomeAvatar() {
   );
 
   return (
-    <div className="mx-auto w-fit md:mx-0 md:-translate-x-12">
-      <div className="relative h-[420px] w-[500px] overflow-visible bg-transparent">
+    <div className="mx-auto w-full max-w-[min(100%,500px)] md:mx-0 md:max-w-[500px] md:-translate-x-12">
+      <div className="relative aspect-[500/420] w-full overflow-visible bg-transparent">
         {!isLight ? (
           <Image
             src="/home/avatar/agent-overlay-huh-t.png"
             alt=""
             fill
-            className="object-contain object-bottom opacity-95"
-            style={{ transform: "translateX(28px) translateY(-28px) scale(1.02)" }}
+            className="object-contain object-bottom opacity-95 max-md:translate-x-2 max-md:-translate-y-3 max-md:scale-100 md:translate-x-7 md:-translate-y-7 md:scale-[1.02]"
             sizes="(max-width: 768px) 92vw, 500px"
             aria-hidden
             priority

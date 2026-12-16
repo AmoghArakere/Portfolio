@@ -32,6 +32,28 @@ function trackProgressKey(title: string, artist: string) {
   return `lastfm:${title}:${artist}`;
 }
 
+function SpotifyProfileLink({ className = "" }: { className?: string }) {
+  return (
+    <a
+      href="https://open.spotify.com/user/31p6h4vkptimlg56ltan444dyaue"
+      target="_blank"
+      rel="noreferrer"
+      className={`inline-flex items-center gap-1 whitespace-nowrap text-[10px] font-medium text-[var(--muted)] !no-underline transition-colors hover:text-[#1ed760] hover:!no-underline ${className}`}
+    >
+      on spotify
+      <svg viewBox="0 0 12 12" className="size-2.5" fill="none" aria-hidden>
+        <path
+          d="M3.5 2.5H9.5V8.5M9.5 2.5L2.5 9.5"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </a>
+  );
+}
+
 function AudioVisualizer() {
   return (
     <svg
@@ -143,33 +165,55 @@ export default function LastFmRecentTrack({ result }: LastFmRecentTrackProps) {
   const statusLabel = isActive ? "Now listening to" : `Last played · ${lastPlayedWhen}`;
 
   const art = track?.albumImageUrl;
-  const artSizeClass =
-    track && !isActive ? "h-16 w-16" : "h-12 w-12";
+  const coverSize = track && !isActive ? 68 : 56;
+  // ~35% of the disc peeks out (matches reference); hover adds a little more
+  const vinylPeek = Math.round(coverSize * 0.38);
+  const artWrapWidth = coverSize + vinylPeek;
 
   return (
     <div className={`flex min-w-0 gap-3 ${track && !isActive ? "items-start" : "items-center"}`}>
       <div
-        className={`relative shrink-0 overflow-hidden rounded-lg bg-black/20 transition-[width,height] duration-200 ${artSizeClass}`}
+        className="lastfm-vinyl-wrap group/vinyl relative shrink-0"
+        style={{ width: artWrapWidth, height: coverSize }}
+        aria-hidden={!art}
       >
-        {art ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={art}
-            alt={track?.title ?? "Album art"}
-            className="h-full w-full object-cover"
-            referrerPolicy="no-referrer"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[#d51007]/15">
-            <span className="text-xs font-bold tracking-tight text-[#d51007]">fm</span>
+        {/* Vinyl disc tucked behind the sleeve, peeks on the right */}
+        <div
+          className="lastfm-vinyl absolute top-1/2 left-0"
+          style={{ width: coverSize, height: coverSize }}
+        >
+          <div className={`lastfm-vinyl-disc ${isActive ? "lastfm-vinyl-spin" : ""}`}>
+            <span className="lastfm-vinyl-sheen" />
+            <span className="lastfm-vinyl-label" />
+            <span className="lastfm-vinyl-hole" />
           </div>
-        )}
-        {isActive ? (
-          <span
-            className="absolute bottom-0.5 right-0.5 h-2 w-2 rounded-full bg-[#1ed760] ring-2 ring-[var(--surface)]"
-            aria-hidden
-          />
-        ) : null}
+        </div>
+
+        {/* Album sleeve / song cover */}
+        <div
+          className="relative z-10 overflow-hidden rounded-[9px] bg-black/25 shadow-[0_10px_22px_rgba(0,0,0,0.4)] ring-1 ring-white/12"
+          style={{ width: coverSize, height: coverSize }}
+        >
+          {art ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={art}
+              alt={track?.title ?? "Album art"}
+              className="h-full w-full object-cover"
+              referrerPolicy="no-referrer"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-[#d51007]/15">
+              <span className="text-xs font-bold tracking-tight text-[#d51007]">fm</span>
+            </div>
+          )}
+          {isActive ? (
+            <span
+              className="absolute bottom-0.5 right-0.5 h-2 w-2 rounded-full bg-[#1ed760] ring-2 ring-[var(--surface)]"
+              aria-hidden
+            />
+          ) : null}
+        </div>
       </div>
 
       <div className="min-w-0 flex-1">
@@ -189,9 +233,12 @@ export default function LastFmRecentTrack({ result }: LastFmRecentTrackProps) {
           </>
         ) : (
           <>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)] transition-colors duration-200 group-hover:text-[var(--muted-hover)]">
-              {statusLabel}
-            </p>
+            <div className="flex items-center justify-between gap-3">
+              <p className="min-w-0 truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)] transition-colors duration-200 group-hover:text-[var(--muted-hover)]">
+                {statusLabel}
+              </p>
+              <SpotifyProfileLink className="shrink-0" />
+            </div>
             <p className="truncate font-semibold">{track.title}</p>
             <p className="truncate text-[var(--muted)] transition-colors duration-200 group-hover:text-[var(--muted-hover)]">
               {track.artist}

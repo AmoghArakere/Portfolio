@@ -468,6 +468,71 @@ html.light .navbar-pill-time {
 html.light .navbar-pill-highlight {
   border-color: rgba(15, 23, 42, 0.08);
 }
+
+.navbar-theme-switch {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: var(--nav-muted);
+}
+
+.navbar-theme-switch:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+html.light .navbar-theme-switch {
+  background: rgba(15, 23, 42, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.12);
+}
+
+.navbar-theme-knob {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+html.light .navbar-theme-knob {
+  background: #111827;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+}
+
+.chat-island {
+  isolation: isolate;
+}
+
+.chat-island-border {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.07) 45%,
+    rgba(129, 140, 248, 0.28)
+  );
+  padding: 1px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+html.light .chat-island-border {
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.14),
+    rgba(15, 23, 42, 0.06) 45%,
+    rgba(99, 102, 241, 0.22)
+  );
+}
+
+.chat-island-surface {
+  background: color-mix(in srgb, var(--chat-panel-bg) 95%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+
+/* Mobile chat expands via grid-template-rows (same idea as navbar) — no scale pop */
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -769,6 +834,126 @@ html.light .stars-ambient {
   transform-origin: center bottom;
   transform-box: fill-box;
   animation: spotifyEq 900ms ease-in-out infinite;
+}
+
+/* Vinyl sleeve album art (Last.fm song card) — peek matches reference */
+.lastfm-vinyl-wrap {
+  --vinyl-out: 34%;
+}
+
+.lastfm-vinyl-wrap:hover,
+.group:hover .lastfm-vinyl-wrap {
+  --vinyl-out: 42%;
+}
+
+.lastfm-vinyl {
+  transform: translate(var(--vinyl-out), -50%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.lastfm-vinyl-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  /* Dense metallic grooves + soft rim light (not flat black) */
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.2), transparent 28%),
+    radial-gradient(circle at 78% 70%, rgba(180, 190, 210, 0.08), transparent 40%),
+    radial-gradient(circle at center, #3a3a42 0 7.5%, #1c1c22 8%, transparent 8.5%),
+    repeating-radial-gradient(
+      circle at center,
+      #141418 0 0.7px,
+      #2c2c34 1px 1.6px,
+      #1a1a20 2px 2.5px,
+      #383842 2.9px 3.4px
+    );
+  box-shadow:
+    inset 0 0 0 1.5px rgba(210, 215, 230, 0.22),
+    inset 0 0 18px rgba(255, 255, 255, 0.05),
+    inset -10px 0 18px rgba(0, 0, 0, 0.45),
+    3px 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+.lastfm-vinyl-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      transparent 0 3px,
+      rgba(255, 255, 255, 0.045) 3.2px 3.6px
+    ),
+    conic-gradient(
+      from 200deg,
+      transparent 0deg,
+      rgba(255, 255, 255, 0.12) 28deg,
+      transparent 70deg,
+      rgba(200, 210, 230, 0.06) 150deg,
+      transparent 200deg,
+      rgba(255, 255, 255, 0.1) 280deg,
+      transparent 360deg
+    );
+  mix-blend-mode: soft-light;
+}
+
+.lastfm-vinyl-label {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 26%;
+  height: 26%;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.2), transparent 55%),
+    linear-gradient(145deg, #6e5640, #3a2a1c 55%, #241810);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.lastfm-vinyl-hole {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 7%;
+  height: 7%;
+  border-radius: 9999px;
+  background: #0e0e12;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes lastfmVinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lastfm-vinyl-spin {
+  animation: lastfmVinylSpin 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lastfm-vinyl {
+    transition: none;
+  }
+
+  .lastfm-vinyl-spin {
+    animation: none;
+  }
+
+  .lastfm-vinyl-wrap:hover,
+  .group:hover .lastfm-vinyl-wrap {
+    --vinyl-out: 34%;
+  }
 }
 
 .lastfm-live-progress {

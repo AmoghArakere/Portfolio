@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { hiNameFont } from "@/lib/hiNameFont";
+import TrackedExternalLink from "@/components/TrackedExternalLink";
 
 const BANNER = "/hi/banner.png";
 const AVATAR = "/hi/avatar.png";
@@ -13,6 +14,7 @@ const HI_FLIP_WORDS = [
   "LLMOps",
   "API Architect",
   "Databases & Cloud",
+  "Mobile development",
 ] as const;
 
 function GithubIcon() {
@@ -131,17 +133,17 @@ export default function HiProfileHeader() {
               </span>
             </p>
           </div>
-          <a
+          <TrackedExternalLink
             href={RESUME_URL}
-            target="_blank"
-            rel="noreferrer"
+            eventName="cta_click"
+            eventProps={{ cta: "resume" }}
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-[var(--nav-pill)] px-3 py-1.5 text-sm font-semibold text-[var(--text)] shadow-[inset_0_1px_0_rgba(255,255,255,.06)] transition hover:bg-[var(--nav-time-bg)] !no-underline hover:!no-underline"
           >
             <svg viewBox="0 0 24 24" className="size-3.5" aria-hidden>
               <path fill="currentColor" d="M11 3h2v9l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4L11 12V3Zm-7 14h16v3H4v-3Z" />
             </svg>
             Resume
-          </a>
+          </TrackedExternalLink>
         </div>
 
 
@@ -186,7 +188,7 @@ export default function HiProfileHeader() {
           {[
             { label: "GitHub", href: "https://github.com/AmoghArakere", icon: <GithubIcon /> },
             { label: "Twitter", href: "https://twitter.com/mandakinitungaa", icon: <XIcon /> },
-            { label: "LinkedIn", href: "https://linkedin.com/in/amogh07/", icon: <LinkedInIcon /> },
+            { label: "LinkedIn", href: "https://www.linkedin.com/in/amogh07/", icon: <LinkedInIcon /> },
           ].map((item) => (
             <a
               key={item.label}

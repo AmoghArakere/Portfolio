@@ -93,7 +93,7 @@ export default function ContactPage() {
               <a href="https://twitter.com/mandakinitungaa" rel="noreferrer" className="text-indigo-300 !no-underline hover:!no-underline hover:!text-indigo-200">
                 Twitter
               </a>
-              <a href="https://linkedin.com/in/amogh07/" rel="noreferrer" className="text-indigo-300 !no-underline hover:!no-underline hover:!text-indigo-200">
+              <a href="https://www.linkedin.com/in/amogh07/" rel="noreferrer" className="text-indigo-300 !no-underline hover:!no-underline hover:!text-indigo-200">
                 LinkedIn
               </a>
             </div>

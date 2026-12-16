@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
 import StarsAmbientBackground from "@/components/StarsAmbientBackground";
+import PostHogProvider from "@/components/PostHogProvider";
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -17,17 +18,17 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
   if (isBlog) {
     return (
-      <>
+      <PostHogProvider>
         <div className="site-grid-bg" aria-hidden />
         <StarsAmbientBackground />
         <div className="relative z-10 bg-transparent">{children}</div>
         <ChatWidget />
-      </>
+      </PostHogProvider>
     );
   }
 
   return (
-    <>
+    <PostHogProvider>
       <div className="site-grid-bg" aria-hidden />
       <StarsAmbientBackground />
       <main
@@ -43,13 +44,13 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                   : isHome
                     ? "max-w-[760px]"
                     : "max-w-[680px]"
-        } relative z-10 mx-auto w-full bg-transparent overflow-visible px-6 pt-[4.25rem] ${isShelf ? "pb-6" : "pb-12"} animate-fade-in`}
+        } relative z-10 mx-auto w-full min-w-0 bg-transparent overflow-x-clip overflow-y-visible px-4 pt-[4.25rem] sm:px-6 ${isShelf ? "pb-24 md:pb-6" : "pb-16 md:pb-12"} animate-fade-in`}
       >
         {children}
       </main>
       <Footer />
       <Navbar />
       <ChatWidget />
-    </>
+    </PostHogProvider>
   );
 }

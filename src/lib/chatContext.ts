@@ -164,7 +164,8 @@ async function buildChunks(): Promise<ChatContextChunk[]> {
     section: "contact",
     title: "Contact and socials",
     text:
-      "You can reach me by email at amogh.nagaraj03@gmail.com. I'm on GitHub, Twitter/X, and LinkedIn, " +
+      "You can reach me by email at amogh.nagaraj03@gmail.com. GitHub: https://github.com/AmoghArakere. " +
+      "LinkedIn: https://www.linkedin.com/in/amogh07/. I'm also on Twitter/X, " +
       "and you can schedule a quick call from the contact page. I'm based in Bengaluru, India and open to " +
       "collaborations, freelance work, and new opportunities.",
     url: "/contact",

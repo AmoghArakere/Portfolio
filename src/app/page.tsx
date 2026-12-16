@@ -6,6 +6,7 @@ import ActivityLog from "@/components/ActivityLog";
 import MovingBorderLink from "@/components/MovingBorderLink";
 import PageHeaderLabel from "@/components/PageHeaderLabel";
 import LastFmRecentTrack from "@/components/LastFmRecentTrack";
+import TrackedExternalLink from "@/components/TrackedExternalLink";
 import { getLastFmRecentTrack } from "@/lib/lastfm";
 import { getGithubContributions } from "@/lib/github";
 import { ACTIVITY_LOG_LIMIT } from "@/data/activityLog";
@@ -50,22 +51,22 @@ export default async function Home() {
   const recentActivity = await getRecentActivityEntries(ACTIVITY_LOG_LIMIT);
 
   const homeCard =
-    "rounded-xl bg-[var(--surface)]/55 backdrop-blur-md transition-colors duration-200 hover:bg-[var(--surface)]/80";
+    "min-w-0 w-full rounded-xl bg-[var(--surface)]/55 backdrop-blur-md transition-colors duration-200 hover:bg-[var(--surface)]/80";
 
   return (
-    <div className="space-y-16">
-      <section className="overflow-visible">
+    <div className="min-w-0 space-y-12 sm:space-y-16">
+      <section className="min-w-0 overflow-x-clip overflow-y-visible pt-6 sm:pt-10">
         <PageHeaderLabel label="home" />
         <HomeHeroName fontClassName={homeNameFont.className} />
         <div className="mt-1 flex items-center gap-3">
           <p className="text-zinc-500 italic">mandakini</p>
           <span className="h-px w-14 rounded-full bg-zinc-500/70" aria-hidden />
         </div>
-        <div className="mt-6 grid gap-6 overflow-visible md:grid-cols-[1fr_240px] md:items-start">
-          <div>
+        <div className="mt-6 grid min-w-0 gap-6 overflow-x-clip overflow-y-visible md:grid-cols-[1fr_240px] md:items-start">
+          <div className="min-w-0">
             <div className="flex gap-4">
-              <span className="w-px self-stretch rounded-full bg-zinc-500/70" aria-hidden />
-              <div className="space-y-4">
+              <span className="w-px shrink-0 self-stretch rounded-full bg-zinc-500/70" aria-hidden />
+              <div className="min-w-0 space-y-4 text-[15px] leading-relaxed sm:text-base">
                 <p>
                   I spend most of my time in the{" "}
                   <strong className="text-indigo-300 font-semibold">.NET ecosystem</strong>,{" "}
@@ -87,32 +88,34 @@ export default async function Home() {
               </div>
             </div>
             <div className="mt-6">
-              <MovingBorderLink href="/hi">Everything at a glance</MovingBorderLink>
+              <MovingBorderLink href="/hi" eventName="cta_click" eventProps={{ cta: "hi" }}>
+                Everything at a glance
+              </MovingBorderLink>
             </div>
           </div>
-          <div className="overflow-visible md:-mt-16">
+          <div className="hidden min-w-0 overflow-x-clip overflow-y-visible md:-mt-16 md:block">
             <HomeWelcomeAvatar />
           </div>
         </div>
       </section>
 
       {recentActivity.length > 0 ? (
-        <section>
+        <section className="min-w-0">
           <ActivityLog entries={recentActivity} />
         </section>
       ) : null}
 
-      <section>
+      <section className="min-w-0">
         <div className={`group ${homeCard}`}>
-          <div className="p-4">
+          <div className="p-3.5 sm:p-4">
             <LastFmRecentTrack result={lastfmResult} />
           </div>
         </div>
       </section>
 
-      <section>
+      <section className="min-w-0">
         <div className={`group overflow-hidden ${homeCard}`}>
-          <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-4">
+          <div className="flex items-center justify-between gap-3 px-3.5 pb-2 pt-4 sm:px-4">
             <h2 className="text-[10px] font-semibold uppercase leading-none tracking-[0.18em] text-[var(--muted)] transition-colors duration-200 group-hover:text-[var(--muted-hover)]">
               Contributions
             </h2>
@@ -128,10 +131,10 @@ export default async function Home() {
           </div>
           {contributions ? (
             <>
-              <div className="px-4 pb-4 pt-0">
-                <div className="flex w-full min-w-0 justify-between gap-0.5 text-[10px] leading-tight text-[var(--muted)] transition-colors duration-200 group-hover:text-[var(--muted-hover)] sm:text-xs">
+              <div className="px-3.5 pb-4 pt-0 sm:px-4">
+                <div className="flex w-full min-w-0 justify-between gap-0.5 text-[9px] leading-tight text-[var(--muted)] transition-colors duration-200 group-hover:text-[var(--muted-hover)] sm:text-xs">
                   {contributions.months.map((month, idx) => (
-                    <span key={`${month}-${idx}`} className="min-w-0 flex-1 text-center">
+                    <span key={`${month}-${idx}`} className="min-w-0 flex-1 truncate text-center">
                       {month}
                     </span>
                   ))}
@@ -142,7 +145,7 @@ export default async function Home() {
                       {week.map((day) => (
                         <div
                           key={day.date}
-                          className="aspect-square w-full min-h-[2px] rounded-[3px]"
+                          className="aspect-square w-full min-h-[2px] rounded-[2px] sm:rounded-[3px]"
                           style={{ backgroundColor: day.contributionCount === 0 ? "var(--contrib-empty)" : day.color }}
                           title={`${day.date} · ${day.contributionCount} contributions`}
                         />
@@ -151,34 +154,34 @@ export default async function Home() {
                   ))}
                 </div>
               </div>
-              <div className="border-hairline border-t px-4 py-3">
+              <div className="border-hairline border-t px-3.5 py-3 sm:px-4">
                 <p className="text-xs text-[var(--muted)] transition-colors duration-200 group-hover:text-[var(--muted-hover)]">
                   {contributions.totalContributions} contributions in the last year
                 </p>
               </div>
             </>
           ) : (
-            <div className="p-4">
+            <div className="p-3.5 sm:p-4">
               <p className="text-sm text-[var(--muted)]">Add GitHub token + username in env to display live contributions graph.</p>
             </div>
           )}
         </div>
       </section>
 
-      <section>
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <section className="min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <HomeContactActions />
-          <a
+          <TrackedExternalLink
             href={RESUME_URL}
-            target="_blank"
-            rel="noreferrer"
+            eventName="cta_click"
+            eventProps={{ cta: "resume" }}
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[var(--nav-pill)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] shadow-[inset_0_1px_0_rgba(255,255,255,.06)] transition hover:bg-[var(--nav-time-bg)] !no-underline hover:!no-underline"
           >
             <svg viewBox="0 0 24 24" className="size-3.5" aria-hidden>
               <path fill="currentColor" d="M11 3h2v9l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4L11 12V3Zm-7 14h16v3H4v-3Z" />
             </svg>
             Resume
-          </a>
+          </TrackedExternalLink>
         </div>
       </section>
     </div>

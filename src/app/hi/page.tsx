@@ -56,7 +56,7 @@ export default async function HiPage() {
       company: "Polaris Inc.",
       roles: [
         { title: "Software Engineer", period: "Jul 2027 - Present", location: "Bengaluru", employmentType: "Full-time" },
-        { title: "Associate Software Engineer", period: "Jul 2025 - Jul 2027", location: "Bengaluru", employmentType: "Full-time" },
+        { title: "Associate Software Engineer", period: "Jul 2025 - Jun 2027", location: "Bengaluru", employmentType: "Full-time" },
       ],
       bullets: [
         "Built and maintained backend APIs for internal and client-facing workflows.",
