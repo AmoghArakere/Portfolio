@@ -3,6 +3,7 @@
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { track } from "@/lib/analytics";
 
 export default function CalBookingButton() {
   const [open, setOpen] = useState(false);
@@ -18,7 +19,10 @@ export default function CalBookingButton() {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOpen(true);
+          track("cal_booking_opened");
+        }}
         className="cursor-pointer whitespace-nowrap rounded-full border border-emerald-700/50 bg-emerald-700/20 px-3 py-1 text-sm text-emerald-300 transition hover:bg-emerald-700/30"
       >
         Book now

@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
+import { track } from "@/lib/analytics";
 
 type ProjectCardProps = {
   project: Project;
@@ -11,11 +14,13 @@ type ProjectCardProps = {
 export default function ProjectCard({ project, variant = "bento", className = "" }: ProjectCardProps) {
   const isPlain = variant === "plain";
   const githubLabel = project.github.replace("https://", "");
+  const onOpen = () => track("project_open", { slug: project.slug });
 
   if (isPlain) {
     return (
       <Link
         href={`/projects/${project.slug}`}
+        onClick={onOpen}
         className={`group block rounded-xl bg-[var(--surface)]/55 p-5 backdrop-blur-md transition-colors duration-200 hover:bg-[var(--surface)]/80 !no-underline hover:!no-underline ${className}`}
       >
         <h2 className="text-xl font-semibold">{project.name}</h2>
@@ -37,6 +42,7 @@ export default function ProjectCard({ project, variant = "bento", className = ""
   return (
     <Link
       href={`/projects/${project.slug}`}
+      onClick={onOpen}
       className={`group relative block h-full min-h-[22rem] overflow-hidden rounded-2xl border border-white/10 bg-black/80 shadow-[0_10px_30px_rgba(0,0,0,.28)] transition duration-300 hover:-translate-y-0.5 hover:border-white/20 !no-underline hover:!no-underline ${className}`}
     >
       <Image

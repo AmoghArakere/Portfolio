@@ -1,14 +1,27 @@
+"use client";
+
 import Link from "next/link";
+import { track } from "@/lib/analytics";
 
 type MovingBorderLinkProps = {
   href: string;
   children: React.ReactNode;
+  eventName?: string;
+  eventProps?: Record<string, string | number | boolean>;
 };
 
-export default function MovingBorderLink({ href, children }: MovingBorderLinkProps) {
+export default function MovingBorderLink({
+  href,
+  children,
+  eventName,
+  eventProps,
+}: MovingBorderLinkProps) {
   return (
     <Link
       href={href}
+      onClick={() => {
+        if (eventName) track(eventName, eventProps);
+      }}
       className="group relative inline-flex overflow-hidden rounded-full p-[1px] !no-underline hover:!no-underline"
     >
       <span

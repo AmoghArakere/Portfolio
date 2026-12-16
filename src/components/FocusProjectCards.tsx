@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
+import { track } from "@/lib/analytics";
 
 const GRADIENTS = [
   "bg-gradient-to-br from-indigo-500/30 via-indigo-800/10 to-black",
@@ -22,6 +23,7 @@ export default function FocusProjectCards({ projects }: Props) {
         <Link
           key={project.slug}
           href={`/projects/${project.slug}`}
+          onClick={() => track("project_open", { slug: project.slug })}
           onMouseEnter={() => setHovered(index)}
           onMouseLeave={() => setHovered(null)}
           className={[
