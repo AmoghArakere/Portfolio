@@ -22,6 +22,8 @@ const DEFAULT_ITEMS: TechMarqueeItem[] = [
   { iconSlug: "redis", iconColor: "DC382D", label: "Redis" },
   { iconSlug: "microsoftazure", iconColor: "0078D4", label: "Azure", localIcon: "/tech/azure.png" },
   { iconSlug: "dotnet", iconColor: "512BD4", label: ".NET Core" },
+  { iconSlug: "swift", iconColor: "F05138", label: "Swift" },
+  { iconSlug: "swift", iconColor: "0A84FF", label: "SwiftUI" },
   { iconSlug: "python", iconColor: "3776AB", label: "Python" },
   { iconSlug: "claude", iconColor: "D97757", label: "Claude", localIcon: "/tech/claude.png" },
   { iconSlug: "cursor", iconColor: "FFFFFF", label: "Cursor", invertInLight: true },
