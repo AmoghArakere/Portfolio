@@ -24,7 +24,43 @@ type ShelfBook = ShelfInteractiveItem & {
   bandFg: string;
 };
 
-const GROUP_LABELS = ["Systems", "CS & AI"] as const;
+const GROUP_LABELS = ["Systems", "ML", "Languages"] as const;
+
+/** Explicit shelf topic membership (counts come from these sets). */
+const BOOK_GROUPS: ReadonlyArray<ReadonlySet<string>> = [
+  // Systems & Infrastructure
+  new Set([
+    "DDIA",
+    "Database Internals",
+    "Understanding Distributed Systems",
+    "Software Architecture: The Hard Parts",
+    "WebRTC for the Curious",
+  ]),
+  // ML & Inference
+  new Set([
+    "Inference Engineering",
+    "Designing Machine Learning Systems",
+    "Practical MLOps",
+    "AI Engineering",
+    "Building LLMs for Production",
+    "LLM Engineer's Handbook",
+    "Hands-On Large Language Models",
+    "Natural Language Processing with Transformers, Revised Edition",
+    "Deep Learning",
+    "Prompt Engineering for Generative AI",
+    "Evals for AI Engineers",
+  ]),
+  // Languages & CS
+  new Set([
+    "The Go Programming Language",
+    "Rust for Rustaceans",
+    "Clean Code",
+    "The Pragmatic Programmer",
+    "Software Engineering at Google",
+    "The Phoenix Project",
+    "Thinking in Systems",
+  ]),
+];
 
 const SPINE_TITLES: Record<string, string> = {
   "Software Engineering at Google": "SWE at Google",
@@ -183,22 +219,24 @@ function shortAuthor(sub: string) {
   return parts.length > 2 ? parts.slice(-1)[0] : first;
 }
 
+function bookGroupIndex(title: string): number {
+  const found = BOOK_GROUPS.findIndex((group) => group.has(title));
+  return found >= 0 ? found : BOOK_GROUPS.length - 1;
+}
+
 function buildBooks(): ShelfBook[] {
-  const systemsBooks: ShelfInteractiveItem[] = [];
-  const aiBooks: ShelfInteractiveItem[] = [];
+  const buckets: ShelfInteractiveItem[][] = BOOK_GROUPS.map(() => []);
 
   for (const section of shelfInteractiveSections) {
     for (const item of section.items) {
       if (item.type !== "book") continue;
-      if (section.id === "cs") aiBooks.push(item);
-      else systemsBooks.push(item);
+      buckets[bookGroupIndex(item.title)].push(item);
     }
   }
 
-  const ordered: Array<{ item: ShelfInteractiveItem; group: number }> = [
-    ...systemsBooks.map((item) => ({ item, group: 0 })),
-    ...aiBooks.map((item) => ({ item, group: 1 })),
-  ];
+  const ordered: Array<{ item: ShelfInteractiveItem; group: number }> = buckets.flatMap(
+    (items, group) => items.map((item) => ({ item, group })),
+  );
 
   return ordered.map(({ item, group }, idx) => {
     const palette = SPINE_PALETTES[idx % SPINE_PALETTES.length];
@@ -289,10 +327,13 @@ const BookTapeList = memo(function BookTapeList({
   );
 });
 
-export default function ShelfCarousel() {
+export default function ShelfCarousel({ embedded = false }: { embedded?: boolean }) {
   const books = SHELF_BOOKS;
   const count = books.length;
   const totalSlots = count * 3;
+  const groupCounts = GROUP_LABELS.map(
+    (_, idx) => books.filter((book) => book.group === idx).length,
+  );
 
   const [mounted, setMounted] = useState(false);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -528,17 +569,6 @@ export default function ShelfCarousel() {
         if (!isOn) return;
         ind.style.width = `${btn.offsetWidth}px`;
         ind.style.transform = `translateX(${btn.offsetLeft}px)`;
-        const parent = btn.parentElement;
-        if (
-          parent &&
-          (btn.offsetLeft < parent.scrollLeft ||
-            btn.offsetLeft + btn.offsetWidth > parent.scrollLeft + parent.clientWidth)
-        ) {
-          parent.scrollTo({
-            left: btn.offsetLeft - 4,
-            behavior: st.rm ? "auto" : "smooth",
-          });
-        }
       });
     };
 
@@ -882,27 +912,31 @@ export default function ShelfCarousel() {
     };
   }, [books, count, totalSlots, openActiveBook, closeDetail, getActiveCoverRect]);
 
-  const step = (delta: number) => () => {
-    stateRef.current.T = Math.round(stateRef.current.T) + delta;
-  };
-
   const openBook = openIndex === null ? null : books[openIndex];
   const posterHeight = openBook ? 474 / openBook.aspect : 632;
 
   return (
     <div ref={rootRef} className={styles.root}>
-      <div className={styles.header}>
-        <h1 className={styles.heading}>Books</h1>
-        <p className={styles.submeta}>
-          {`${books.length} books across systems & AI`}
-        </p>
-      </div>
+      {embedded ? null : (
+        <div className={styles.header}>
+          <h1 className={styles.heading}>Books</h1>
+          <p className={styles.submeta}>
+            {`${books.length} books · systems, ML & languages`}
+          </p>
+        </div>
+      )}
 
       <section aria-label="Book shelf" className={styles.shelfSection}>
         <div ref={tabsRef} role="group" aria-label="Book categories" className={styles.tabs}>
           <span ref={indRef} className={styles.ind} aria-hidden="true" />
           {GROUP_LABELS.map((label, idx) => (
-            <button key={label} type="button" data-g={String(idx)} className={styles.tabBtn}>
+            <button
+              key={label}
+              type="button"
+              data-g={String(idx)}
+              className={styles.tabBtn}
+              aria-label={`${label}, ${groupCounts[idx]} books`}
+            >
               {label}
             </button>
           ))}
@@ -923,37 +957,13 @@ export default function ShelfCarousel() {
           {captionBook.authorLabel}
         </p>
 
-        <div className={styles.controls}>
-          <button
-            type="button"
-            aria-label="Previous book"
-            onClick={step(-1)}
-            className={styles.arrowBtn}
-          >
-            <svg viewBox="0 0 18 10" className="h-2.5 w-[18px] fill-none stroke-current stroke-[1.4]" aria-hidden="true">
-              <path d="M5 1 L1 5 L5 9 M1 5 H17" />
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            onClick={openActiveBook}
-            className="sr-only focus-visible:not-sr-only focus-visible:inline-flex focus-visible:h-11 focus-visible:items-center focus-visible:rounded-full focus-visible:border focus-visible:px-4 focus-visible:text-sm focus-visible:font-semibold"
-          >
-            Open book
-          </button>
-
-          <button
-            type="button"
-            aria-label="Next book"
-            onClick={step(1)}
-            className={styles.arrowBtn}
-          >
-            <svg viewBox="0 0 18 10" className="h-2.5 w-[18px] fill-none stroke-current stroke-[1.4]" aria-hidden="true">
-              <path d="M13 1 L17 5 L13 9 M17 5 H1" />
-            </svg>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={openActiveBook}
+          className="sr-only focus-visible:not-sr-only focus-visible:mx-auto focus-visible:mt-3 focus-visible:inline-flex focus-visible:h-11 focus-visible:items-center focus-visible:rounded-full focus-visible:border focus-visible:px-4 focus-visible:text-sm focus-visible:font-semibold"
+        >
+          Open book
+        </button>
 
         <p ref={liveRef} aria-live="polite" className="sr-only">
           {captionBook.title}, {captionBook.authorLabel}. {captionBook.groupLabel}.

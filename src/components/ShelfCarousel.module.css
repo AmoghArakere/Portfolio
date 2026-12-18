@@ -78,19 +78,15 @@
 .tabs {
   position: relative;
   z-index: 10;
-  display: flex;
+  display: inline-flex;
   max-width: 100%;
   flex: none;
-  overflow-x: auto;
+  justify-content: center;
+  overflow: hidden;
   border-radius: 999px;
   border: 1px solid var(--shelf-line);
   background: var(--shelf-panel);
   padding: 4px;
-  scrollbar-width: none;
-}
-
-.tabs::-webkit-scrollbar {
-  display: none;
 }
 
 .ind {
@@ -104,6 +100,38 @@
   transition:
     width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
     transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.explorerTop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0 2px;
+}
+
+.tabCount {
+  margin-left: 6px;
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.tabBtn[data-on] .tabCount,
+.tabBtn[aria-selected="true"] .tabCount {
+  opacity: 0.72;
+}
+
+.readingsHeaderEmbedded {
+  justify-content: center;
+  margin-bottom: 4px;
 }
 
 .tabBtn {
@@ -128,18 +156,26 @@
   color: var(--shelf-ink);
 }
 
-.tabBtn[data-on] {
+.tabBtn[data-on],
+.tabBtn[aria-selected="true"] {
   color: var(--shelf-bg);
 }
 
-.tabBtn[data-on]:hover {
+.tabBtn[data-on]:hover,
+.tabBtn[aria-selected="true"]:hover {
   color: var(--shelf-bg);
 }
 
 @media (max-width: 767px) {
   .tabBtn {
-    padding: 0 11px;
-    font-size: 12.5px;
+    padding: 0 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .tabCount {
+    margin-left: 4px;
+    font-size: 11px;
   }
 }
 
@@ -394,32 +430,6 @@
 .captionTitle {
   font-weight: 600;
   color: var(--shelf-ink);
-}
-
-.controls {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 12px;
-}
-
-.arrowBtn {
-  display: inline-flex;
-  width: 44px;
-  height: 44px;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  border: 1px solid var(--shelf-line);
-  background: var(--shelf-panel);
-  padding: 0;
-  color: var(--shelf-ink);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.arrowBtn:hover {
-  background: var(--shelf-panel-hover);
 }
 
 /* Custom magnetic cursor (fine pointer only) */

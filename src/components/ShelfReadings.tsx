@@ -19,7 +19,7 @@ const FILTERS: ReadonlyArray<{ id: ReadingFilter; label: string }> = [
   { id: "blog", label: "Blogs" },
 ];
 
-export default function ShelfReadings() {
+export default function ShelfReadings({ embedded = false }: { embedded?: boolean }) {
   const [filter, setFilter] = useState<ReadingFilter>("all");
   const tabsRef = useRef<HTMLDivElement>(null);
   const indRef = useRef<HTMLSpanElement>(null);
@@ -64,15 +64,23 @@ export default function ShelfReadings() {
     return () => window.removeEventListener("resize", onResize);
   });
 
+  const filterCounts: Record<ReadingFilter, number> = {
+    all: all.length,
+    paper: papers.length,
+    blog: blogs.length,
+  };
+
   return (
     <section aria-label="Papers and engineering blogs" className={styles.readingsSection}>
-      <div className={styles.readingsHeader}>
-        <div className={styles.readingsTitleWrap}>
-          <h2 className={styles.readingsHeading}>Papers &amp; blogs</h2>
-          <p className={styles.submeta}>
-            {`${papers.length} papers · ${blogs.length} engineering posts`}
-          </p>
-        </div>
+      <div className={`${styles.readingsHeader} ${embedded ? styles.readingsHeaderEmbedded : ""}`}>
+        {embedded ? null : (
+          <div className={styles.readingsTitleWrap}>
+            <h2 className={styles.readingsHeading}>Papers &amp; blogs</h2>
+            <p className={styles.submeta}>
+              {`${papers.length} papers · ${blogs.length} engineering posts`}
+            </p>
+          </div>
+        )}
 
         <div
           ref={tabsRef}
@@ -91,6 +99,7 @@ export default function ShelfReadings() {
               className={styles.tabBtn}
             >
               {label}
+              <span className={styles.tabCount}>{filterCounts[id]}</span>
             </button>
           ))}
         </div>
