@@ -7,7 +7,7 @@ import MovingBorderLink from "@/components/MovingBorderLink";
 import PageHeaderLabel from "@/components/PageHeaderLabel";
 import LastFmRecentTrack from "@/components/LastFmRecentTrack";
 import TrackedExternalLink from "@/components/TrackedExternalLink";
-import { getLastFmRecentTrack } from "@/lib/lastfm";
+import { getRecentMusic } from "@/lib/music";
 import { getGithubContributions } from "@/lib/github";
 import { ACTIVITY_LOG_LIMIT } from "@/data/activityLog";
 import { getRecentActivityEntries } from "@/lib/activityLogStore";
@@ -44,8 +44,8 @@ export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const githubUser = process.env.GITHUB_USERNAME ?? "AmoghArakere";
-  const [lastfmResult, contributions] = await Promise.all([
-    getLastFmRecentTrack(),
+  const [musicResult, contributions] = await Promise.all([
+    getRecentMusic(),
     getGithubContributions(githubUser),
   ]);
   const recentActivity = await getRecentActivityEntries(ACTIVITY_LOG_LIMIT);
@@ -108,7 +108,7 @@ export default async function Home() {
       <section className="min-w-0">
         <div className={`group ${homeCard}`}>
           <div className="p-3.5 sm:p-4">
-            <LastFmRecentTrack result={lastfmResult} />
+            <LastFmRecentTrack result={musicResult} />
           </div>
         </div>
       </section>

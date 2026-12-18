@@ -842,7 +842,8 @@ html.light .stars-ambient {
 }
 
 .lastfm-vinyl-wrap:hover,
-.group:hover .lastfm-vinyl-wrap {
+.group:hover .lastfm-vinyl-wrap,
+.lastfm-vinyl-wrap[data-spinning="true"] {
   --vinyl-out: 42%;
 }
 
@@ -857,6 +858,8 @@ html.light .stars-ambient {
   width: 100%;
   height: 100%;
   border-radius: 9999px;
+  transform-origin: center center;
+  will-change: transform;
   /* Dense metallic grooves + soft rim light (not flat black) */
   background:
     radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.2), transparent 28%),
@@ -938,7 +941,7 @@ html.light .stars-ambient {
 }
 
 .lastfm-vinyl-spin {
-  animation: lastfmVinylSpin 8s linear infinite;
+  animation: lastfmVinylSpin 3.2s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

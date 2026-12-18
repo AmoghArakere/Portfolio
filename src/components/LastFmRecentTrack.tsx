@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import type { LastFmRecentResult } from "@/lib/lastfm";
+import type { MusicRecentResult } from "@/lib/music";
 
 const TICK_MS = 250;
 const LIVE_POLL_MS = 30000;
@@ -29,7 +28,7 @@ function formatRelativeTime(playedAtMs: number, nowMs: number) {
 }
 
 function trackProgressKey(title: string, artist: string) {
-  return `lastfm:${title}:${artist}`;
+  return `music:${title}:${artist}`;
 }
 
 function SpotifyProfileLink({ className = "" }: { className?: string }) {
@@ -56,13 +55,7 @@ function SpotifyProfileLink({ className = "" }: { className?: string }) {
 
 function AudioVisualizer() {
   return (
-    <svg
-      width="16"
-      height="14"
-      viewBox="0 0 16 14"
-      className="shrink-0"
-      aria-hidden
-    >
+    <svg width="16" height="14" viewBox="0 0 16 14" className="shrink-0" aria-hidden>
       <rect className="lastfm-eq-bar" x="0" y="5" width="3" height="9" rx="1.5" fill="#1ed760" />
       <rect
         className="lastfm-eq-bar"
@@ -89,24 +82,50 @@ function AudioVisualizer() {
 }
 
 type LastFmRecentTrackProps = {
-  result: LastFmRecentResult;
+  result: MusicRecentResult;
 };
 
 export default function LastFmRecentTrack({ result }: LastFmRecentTrackProps) {
-  const router = useRouter();
-  const { track, status } = result;
+  const [live, setLive] = useState(result);
+  const { track, status } = live;
   const isNowPlaying = Boolean(track?.isNowPlaying);
   const durationMs = track?.durationMs;
   const hasDuration = Boolean(durationMs && durationMs > 0);
   const trackKey = track ? trackProgressKey(track.title, track.artist) : "";
+  const progressSeed = track?.progressMs;
 
   const [elapsedMs, setElapsedMs] = useState(0);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const finishedRefreshRef = useRef(false);
 
   useEffect(() => {
+    setLive(result);
+  }, [result]);
+
+  useEffect(() => {
     finishedRefreshRef.current = false;
   }, [trackKey]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const refresh = async () => {
+      try {
+        const response = await fetch("/api/music/recent", { cache: "no-store" });
+        if (!response.ok || cancelled) return;
+        const next = (await response.json()) as MusicRecentResult;
+        if (!cancelled) setLive(next);
+      } catch {
+        // Keep last good payload on transient failures.
+      }
+    };
+
+    const id = window.setInterval(refresh, LIVE_POLL_MS);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, []);
 
   useEffect(() => {
     if (!track || !isNowPlaying || !hasDuration || !durationMs) {
@@ -118,7 +137,13 @@ export default function LastFmRecentTrack({ result }: LastFmRecentTrackProps) {
     let startedAt = Number(sessionStorage.getItem(storageKey));
 
     if (!startedAt || Number.isNaN(startedAt)) {
-      startedAt = Date.now();
+      if (typeof progressSeed === "number" && progressSeed >= 0) {
+        startedAt = Date.now() - progressSeed;
+      } else if (track.playedAtMs && !Number.isNaN(track.playedAtMs)) {
+        startedAt = track.playedAtMs;
+      } else {
+        startedAt = Date.now();
+      }
       sessionStorage.setItem(storageKey, String(startedAt));
     }
 
@@ -128,21 +153,19 @@ export default function LastFmRecentTrack({ result }: LastFmRecentTrackProps) {
 
       if (next >= durationMs && !finishedRefreshRef.current) {
         finishedRefreshRef.current = true;
-        router.refresh();
+        void fetch("/api/music/recent", { cache: "no-store" })
+          .then((response) => (response.ok ? response.json() : null))
+          .then((nextResult: MusicRecentResult | null) => {
+            if (nextResult) setLive(nextResult);
+          })
+          .catch(() => {});
       }
     };
 
     update();
     const id = window.setInterval(update, TICK_MS);
     return () => window.clearInterval(id);
-  }, [trackKey, isNowPlaying, hasDuration, durationMs, track, router]);
-
-  useEffect(() => {
-    if (!isNowPlaying) return;
-
-    const id = window.setInterval(() => router.refresh(), LIVE_POLL_MS);
-    return () => window.clearInterval(id);
-  }, [isNowPlaying, trackKey, router]);
+  }, [trackKey, isNowPlaying, hasDuration, durationMs, track, progressSeed]);
 
   useEffect(() => {
     if (isNowPlaying) return;
@@ -150,23 +173,21 @@ export default function LastFmRecentTrack({ result }: LastFmRecentTrackProps) {
     return () => window.clearInterval(id);
   }, [isNowPlaying, track?.playedAtMs]);
 
-  const isActive =
-    isNowPlaying && (!hasDuration || !durationMs || elapsedMs < durationMs);
+  const isActive = isNowPlaying && (!hasDuration || !durationMs || elapsedMs < durationMs);
 
   const elapsedLabel = toClock(elapsedMs);
   const totalLabel = toClock(durationMs);
-  const progressPct =
-    hasDuration && durationMs ? Math.min(100, (elapsedMs / durationMs) * 100) : 0;
+  const progressPct = hasDuration && durationMs ? Math.min(100, (elapsedMs / durationMs) * 100) : 0;
 
-  const lastPlayedWhen = track?.playedAtMs
-    ? formatRelativeTime(track.playedAtMs, nowMs)
-    : "just now";
+  const lastPlayedWhen =
+    track?.playedAtMs && !isActive
+      ? formatRelativeTime(track.playedAtMs, nowMs)
+      : "just now";
 
   const statusLabel = isActive ? "Now listening to" : `Last played · ${lastPlayedWhen}`;
 
   const art = track?.albumImageUrl;
   const coverSize = track && !isActive ? 68 : 56;
-  // ~35% of the disc peeks out (matches reference); hover adds a little more
   const vinylPeek = Math.round(coverSize * 0.38);
   const artWrapWidth = coverSize + vinylPeek;
 
@@ -174,22 +195,24 @@ export default function LastFmRecentTrack({ result }: LastFmRecentTrackProps) {
     <div className={`flex min-w-0 gap-3 ${track && !isActive ? "items-start" : "items-center"}`}>
       <div
         className="lastfm-vinyl-wrap group/vinyl relative shrink-0"
+        data-spinning={isActive ? "true" : undefined}
         style={{ width: artWrapWidth, height: coverSize }}
         aria-hidden={!art}
       >
-        {/* Vinyl disc tucked behind the sleeve, peeks on the right */}
         <div
           className="lastfm-vinyl absolute top-1/2 left-0"
           style={{ width: coverSize, height: coverSize }}
         >
-          <div className={`lastfm-vinyl-disc ${isActive ? "lastfm-vinyl-spin" : ""}`}>
+          <div
+            className={`lastfm-vinyl-disc ${isActive ? "lastfm-vinyl-spin" : ""}`}
+            aria-hidden
+          >
             <span className="lastfm-vinyl-sheen" />
             <span className="lastfm-vinyl-label" />
             <span className="lastfm-vinyl-hole" />
           </div>
         </div>
 
-        {/* Album sleeve / song cover */}
         <div
           className="relative z-10 overflow-hidden rounded-[9px] bg-black/25 shadow-[0_10px_22px_rgba(0,0,0,0.4)] ring-1 ring-white/12"
           style={{ width: coverSize, height: coverSize }}
@@ -203,8 +226,8 @@ export default function LastFmRecentTrack({ result }: LastFmRecentTrackProps) {
               referrerPolicy="no-referrer"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-[#d51007]/15">
-              <span className="text-xs font-bold tracking-tight text-[#d51007]">fm</span>
+            <div className="flex h-full w-full items-center justify-center bg-[#1ed760]/15">
+              <span className="text-xs font-bold tracking-tight text-[#1ed760]">fm</span>
             </div>
           )}
           {isActive ? (
@@ -222,13 +245,13 @@ export default function LastFmRecentTrack({ result }: LastFmRecentTrackProps) {
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
               Last played
             </p>
-            <p className="font-semibold">Waiting for your first scrobble</p>
+            <p className="font-semibold">Waiting for Spotify</p>
             <p className="text-[var(--muted)]">
               {status === "unconfigured"
-                ? "Add LASTFM_API_KEY to your environment"
+                ? "Add SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, and SPOTIFY_REFRESH_TOKEN"
                 : status === "empty"
-                  ? "Finish a track in Demus with Last.fm enabled"
-                  : "Could not load Last.fm right now"}
+                  ? "Play something on Spotify, then refresh"
+                  : "Spotify needs Premium on the app-owner account — then restart and play a track"}
             </p>
           </>
         ) : (

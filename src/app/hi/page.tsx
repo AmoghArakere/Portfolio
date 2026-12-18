@@ -6,13 +6,16 @@ import InfiniteTechMarquee from "@/components/InfiniteTechMarquee";
 import LastFmRecentTrack from "@/components/LastFmRecentTrack";
 import HiExperienceCard from "@/components/HiExperienceCard";
 import FocusProjectCards from "@/components/FocusProjectCards";
-import { getLastFmRecentTrack } from "@/lib/lastfm";
+import { getRecentMusic } from "@/lib/music";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Hi | mandakini",
   description: "Crafting resilient backend systems and blazing-fast APIs. I obsess over clean architecture, type safety, and making things scale.",
 };
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 function ExternalLinkGlyph({ className }: { className?: string }) {
   return (
@@ -49,7 +52,7 @@ type HiExperienceHighlight = {
 };
 
 export default async function HiPage() {
-  const lastfmResult = await getLastFmRecentTrack();
+  const musicResult = await getRecentMusic();
   const topProjects = projects.slice(0, 4);
   const experienceHighlights: HiExperienceHighlight[] = [
     {
@@ -83,25 +86,29 @@ export default async function HiPage() {
     "rounded-xl bg-[var(--surface)]/55 backdrop-blur-md transition-colors duration-200 hover:bg-[var(--surface)]/80";
 
   return (
-    <div className="mt-1 space-y-5 sm:mt-2">
+    <div className="mt-1 min-w-0 space-y-5 sm:mt-2">
       <HiProfileHeader />
 
-      <section className="-ml-6 space-y-2 pt-2 sm:-ml-3" aria-label="Tech stack marquee">
-        <p className="text-sm text-[var(--muted)]">My everyday <strong>toolkit</strong></p>
-        <InfiniteTechMarquee />
+      <section className="min-w-0 space-y-2 pt-2" aria-label="Tech stack marquee">
+        <p className="text-sm text-[var(--muted)]">
+          My everyday <strong>toolkit</strong>
+        </p>
+        <div className="-mx-4 overflow-hidden sm:mx-0">
+          <InfiniteTechMarquee />
+        </div>
       </section>
 
-      <section className="-ml-6 sm:-ml-3" aria-label="Last.fm recent track">
+      <section className="min-w-0" aria-label="Last.fm recent track">
         <div className={`group ${homeCard}`}>
-          <div className="p-4">
-            <LastFmRecentTrack result={lastfmResult} />
+          <div className="p-3.5 sm:p-4">
+            <LastFmRecentTrack result={musicResult} />
           </div>
         </div>
       </section>
 
-      <section className="-ml-6 space-y-3 rounded-2xl bg-[var(--surface)]/35 p-4 sm:-ml-3">
+      <section className="min-w-0 space-y-3 rounded-2xl bg-[var(--surface)]/35 p-3.5 sm:p-4">
         <div className="flex items-center gap-2">
-          <span className="h-8 w-1 rounded-full bg-indigo-400/90" aria-hidden />
+          <span className="h-8 w-1 shrink-0 rounded-full bg-indigo-400/90" aria-hidden />
           <h2 className="text-xl font-semibold">Experience</h2>
         </div>
         <div className="space-y-3">
@@ -121,17 +128,16 @@ export default async function HiPage() {
         </div>
       </section>
 
-      <section className="-ml-6 space-y-3 sm:-ml-3" aria-label="Projects highlight">
+      <section className="min-w-0 space-y-3" aria-label="Projects highlight">
         <div className="flex items-center gap-2">
-          <span className="h-8 w-1 rounded-full bg-indigo-400/90" aria-hidden />
+          <span className="h-8 w-1 shrink-0 rounded-full bg-indigo-400/90" aria-hidden />
           <h2 className="text-xl font-semibold">Projects</h2>
-
         </div>
         <FocusProjectCards projects={topProjects} />
         <div className="flex justify-center pt-1">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 rounded-2xl border border-indigo-400/35 bg-indigo-500/10 px-5 py-2 font-semibold text-indigo-200 transition hover:border-indigo-300/60 hover:bg-indigo-500/20 !no-underline hover:!no-underline"
+            className="inline-flex items-center gap-2 rounded-2xl border border-indigo-400/35 bg-indigo-500/10 px-5 py-2 text-sm font-semibold text-indigo-200 transition hover:border-indigo-300/60 hover:bg-indigo-500/20 !no-underline hover:!no-underline sm:text-base"
           >
             View more projects
             <ExternalLinkGlyph className="size-4" />
@@ -139,12 +145,12 @@ export default async function HiPage() {
         </div>
       </section>
 
-      <section className="-ml-6 space-y-3 sm:-ml-3" aria-label="Coding profiles">
+      <section className="min-w-0 space-y-3" aria-label="Coding profiles">
         <div className="flex items-center gap-2">
-          <span className="h-8 w-1 rounded-full bg-indigo-400/90" aria-hidden />
+          <span className="h-8 w-1 shrink-0 rounded-full bg-indigo-400/90" aria-hidden />
           <h2 className="text-xl font-semibold">Coding profiles</h2>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
           {[
             { label: "LeetCode", sub: "mandakinitunga", href: "https://leetcode.com/u/mandakinitunga", color: "from-orange-500/15", logo: "/coding/leetcode.png" },
             { label: "Codeforces", sub: "mandakini", href: "https://codeforces.com/profile/mandakini", color: "from-blue-500/15", logo: "/coding/codeforces.png" },
@@ -152,17 +158,17 @@ export default async function HiPage() {
             { label: "TensorTonic", sub: "mandakinitunga", href: "https://www.tensortonic.com/profile/mandakinitunga", color: "from-violet-500/15", logo: "/coding/tensortonic.png" },
             { label: "PaperCode", sub: "profile", href: "https://papercode.in/profile", color: "from-emerald-500/15", logo: "/coding/papercode.png" },
           ].map((p) => (
-            <CometCard key={p.label} className="rounded-2xl">
+            <CometCard key={p.label} className="min-w-0 rounded-2xl">
               <a
                 href={p.href}
                 target="_blank"
                 rel="noreferrer"
-                className={`flex flex-col gap-2 rounded-2xl bg-gradient-to-br ${p.color} via-transparent to-transparent p-4 !no-underline hover:!no-underline`}
+                className={`flex min-w-0 flex-col gap-2 rounded-2xl bg-gradient-to-br ${p.color} via-transparent to-transparent p-3 !no-underline hover:!no-underline sm:p-4`}
               >
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 items-center gap-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.logo} alt={p.label} className="h-6 w-6 rounded object-contain" />
-                  <span className="text-base font-semibold text-[var(--text)]">{p.label}</span>
+                  <img src={p.logo} alt={p.label} className="h-5 w-5 shrink-0 rounded object-contain sm:h-6 sm:w-6" />
+                  <span className="truncate text-sm font-semibold text-[var(--text)] sm:text-base">{p.label}</span>
                 </div>
               </a>
             </CometCard>
