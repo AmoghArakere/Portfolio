@@ -1,0 +1,10 @@
+---
+description: Do not make separate activity-log commits; bundle with other changes
+alwaysApply: true
+---
+
+# Activity log commits
+
+- Do not create a separate commit that only updates activity log data.
+- When the user asks to commit other project changes, include `data/activity-log.json` (and related activity-log code) in that same commit if it has changes.
+- Do not reintroduce GitHub Contents API auto-commits for the activity log; persistence stays local until the user commits.

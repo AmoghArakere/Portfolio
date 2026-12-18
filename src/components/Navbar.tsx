@@ -21,6 +21,7 @@ function linkIsActive(href: string, pathname: string) {
 }
 
 function currentPageLabel(pathname: string) {
+  if (pathname === "/hi" || pathname.startsWith("/hi/")) return "hi";
   const match = navLinks.find((link) => linkIsActive(link.href, pathname));
   return (match?.label ?? "Home").toLowerCase();
 }
@@ -70,6 +71,7 @@ function CloseIcon() {
 }
 
 const SCROLL_COMPACT_AT = 56;
+const SCROLL_EXPAND_NEAR_BOTTOM = 96;
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -109,7 +111,9 @@ export default function Navbar() {
     const readScroll = () => {
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const y = window.scrollY || document.documentElement.scrollTop;
-      setScrolled(y > SCROLL_COMPACT_AT);
+      const nearBottom = max - y <= SCROLL_EXPAND_NEAR_BOTTOM;
+      // Compact while scrolling mid-page; full nav again at top and bottom
+      setScrolled(y > SCROLL_COMPACT_AT && !nearBottom);
       progressTargetRef.current = Math.min(1, Math.max(0, y / max));
     };
 
@@ -454,25 +458,18 @@ export default function Navbar() {
                   }`}
                 >
                   {navLinks
-                    .filter((link) => link.href !== "/")
-                    .map((link) => {
-                      const active = linkIsActive(link.href, pathname);
-                      return (
-                        <Link
-                          key={link.href}
-                          href={link.href}
-                          tabIndex={menuOpen ? 0 : -1}
-                          onClick={() => setMenuOpen(false)}
-                          className={`rounded-xl px-3 py-2.5 font-mono text-[15px] no-underline transition-colors ${
-                            active
-                              ? "bg-[var(--nav-pill)] font-semibold text-[var(--nav-active-text)]"
-                              : "text-[var(--nav-muted)] hover:bg-[var(--nav-pill)] hover:text-[var(--nav-muted-hover)]"
-                          }`}
-                        >
-                          {link.label.toLowerCase()}
-                        </Link>
-                      );
-                    })}
+                    .filter((link) => !linkIsActive(link.href, pathname))
+                    .map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        tabIndex={menuOpen ? 0 : -1}
+                        onClick={() => setMenuOpen(false)}
+                        className="rounded-xl px-3 py-2.5 font-mono text-[15px] text-[var(--nav-muted)] no-underline transition-colors hover:bg-[var(--nav-pill)] hover:text-[var(--nav-muted-hover)]"
+                      >
+                        {link.label.toLowerCase()}
+                      </Link>
+                    ))}
                 </div>
               </div>
             </div>

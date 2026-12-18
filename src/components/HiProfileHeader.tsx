@@ -76,10 +76,10 @@ export default function HiProfileHeader() {
   }, []);
 
   return (
-    <div>
-      {/* Inner wrapper = positioning context for PFP. Without it, `bottom-0` was relative to the whole block including text. */}
-      <div className="relative -mx-6">
-        <div className="relative h-28 overflow-hidden rounded-2xl border border-[var(--contact-panel-border)] sm:h-32 md:h-36">
+    <div className="min-w-0">
+      {/* Banner is full-bleed within main padding; avatar anchors to banner */}
+      <div className="relative -mx-4 sm:-mx-6">
+        <div className="relative h-28 overflow-hidden rounded-none border-y border-[var(--contact-panel-border)] sm:mx-0 sm:rounded-2xl sm:border sm:h-32 md:h-36">
           {bannerFailed ? (
             <div className="absolute inset-0 bg-gradient-to-br from-indigo-950 via-zinc-900 to-black" aria-hidden />
           ) : (
@@ -96,8 +96,8 @@ export default function HiProfileHeader() {
           )}
         </div>
 
-        <div className="pointer-events-none absolute -bottom-12 left-0 z-10 sm:-bottom-14 sm:left-3">
-          <div className="pointer-events-auto size-24 shrink-0 overflow-hidden rounded-xl border-2 border-black bg-[var(--surface)] shadow-lg ring-1 ring-black/40 sm:size-28">
+        <div className="pointer-events-none absolute -bottom-11 left-4 z-10 sm:-bottom-14 sm:left-6">
+          <div className="pointer-events-auto size-[5.5rem] shrink-0 overflow-hidden rounded-xl border-2 border-black bg-[var(--surface)] shadow-lg ring-1 ring-black/40 sm:size-28">
             {!avatarFailed ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -117,17 +117,18 @@ export default function HiProfileHeader() {
         </div>
       </div>
 
-      <div className="-ml-6 pb-1 pt-14 sm:-ml-3 sm:pt-16">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className={`${hiNameFont.className} flex items-center gap-2 text-lg font-bold tracking-tight text-[var(--text)] sm:text-xl`}>
+      <div className="min-w-0 pb-1 pt-14 sm:pt-16">
+        <div className="flex items-start justify-between gap-2 sm:gap-3">
+          <div className="min-w-0 flex-1">
+            <h1 className={`${hiNameFont.className} flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-lg font-bold tracking-tight text-[var(--text)] sm:text-xl`}>
               <span>Amogh Nagaraj</span>
               <span className="text-sm font-medium text-[var(--muted)] sm:text-base">@mandakini</span>
             </h1>
             <p className="mt-1 h-5 text-xs text-[var(--muted)]/85 sm:text-sm">
               <span
-                className={`inline-block transition-all duration-200 ease-out ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
-                  }`}
+                className={`inline-block transition-all duration-200 ease-out ${
+                  isVisible ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
+                }`}
               >
                 {HI_FLIP_WORDS[flipIndex]}
               </span>
@@ -137,7 +138,7 @@ export default function HiProfileHeader() {
             href={RESUME_URL}
             eventName="cta_click"
             eventProps={{ cta: "resume" }}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-[var(--nav-pill)] px-3 py-1.5 text-sm font-semibold text-[var(--text)] shadow-[inset_0_1px_0_rgba(255,255,255,.06)] transition hover:bg-[var(--nav-time-bg)] !no-underline hover:!no-underline"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-[var(--nav-pill)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text)] shadow-[inset_0_1px_0_rgba(255,255,255,.06)] transition hover:bg-[var(--nav-time-bg)] !no-underline hover:!no-underline sm:px-3 sm:text-sm"
           >
             <svg viewBox="0 0 24 24" className="size-3.5" aria-hidden>
               <path fill="currentColor" d="M11 3h2v9l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4L11 12V3Zm-7 14h16v3H4v-3Z" />
@@ -146,17 +147,14 @@ export default function HiProfileHeader() {
           </TrackedExternalLink>
         </div>
 
-
-
-
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--muted)]">
           Crafting resilient backend systems and blazing-fast APIs. I obsess over clean architecture.
         </p>
 
-        <div className="mt-5 flex flex-wrap items-center gap-3">
+        <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-5 sm:gap-3">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-xl border border-indigo-400/45 bg-indigo-400 px-4 py-2 text-sm font-semibold text-indigo-950 shadow-[inset_0_1px_0_rgba(255,255,255,.18)] transition hover:border-indigo-300/70 hover:bg-indigo-300 !no-underline hover:!no-underline"
+            className="inline-flex items-center gap-2 rounded-xl border border-indigo-400/45 bg-indigo-400 px-3.5 py-2 text-sm font-semibold text-indigo-950 shadow-[inset_0_1px_0_rgba(255,255,255,.18)] transition hover:border-indigo-300/70 hover:bg-indigo-300 !no-underline hover:!no-underline sm:px-4"
           >
             <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
               <path
@@ -169,7 +167,7 @@ export default function HiProfileHeader() {
 
           <a
             href="mailto:amogh.nagaraj03@gmail.com"
-            className="inline-flex items-center gap-2 rounded-xl border border-[var(--contact-panel-border)] bg-[var(--nav-pill)] px-4 py-2 text-sm font-semibold text-[var(--text)] shadow-[inset_0_1px_0_rgba(255,255,255,.06)] transition hover:bg-[var(--nav-time-bg)] !no-underline hover:!no-underline"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--contact-panel-border)] bg-[var(--nav-pill)] px-3.5 py-2 text-sm font-semibold text-[var(--text)] shadow-[inset_0_1px_0_rgba(255,255,255,.06)] transition hover:bg-[var(--nav-time-bg)] !no-underline hover:!no-underline sm:px-4"
           >
             <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
               <path
@@ -181,7 +179,7 @@ export default function HiProfileHeader() {
           </a>
         </div>
 
-        <p className="mt-5 text-sm text-[var(--muted)]">
+        <p className="mt-4 text-sm text-[var(--muted)] sm:mt-5">
           My <strong>socials</strong>
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -197,7 +195,9 @@ export default function HiProfileHeader() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 overflow-visible rounded-xl bg-[var(--nav-pill)] px-2.5 py-1.5 text-sm font-semibold leading-none text-[var(--text)] shadow-[inset_0_1px_0_rgba(255,255,255,.06)] transition hover:bg-[var(--nav-time-bg)] !no-underline hover:!no-underline"
             >
-              <span className="inline-flex size-[18px] shrink-0 items-center justify-center overflow-visible text-[var(--muted)]" aria-hidden>{item.icon}</span>
+              <span className="inline-flex size-[18px] shrink-0 items-center justify-center overflow-visible text-[var(--muted)]" aria-hidden>
+                {item.icon}
+              </span>
               {item.label}
             </a>
           ))}

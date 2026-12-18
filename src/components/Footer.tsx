@@ -8,11 +8,11 @@ function RssIcon() {
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 mt-16 w-full px-4 pt-4 text-[13px] text-[var(--muted)] sm:mt-24 sm:px-6 pb-[calc(6.75rem+env(safe-area-inset-bottom))] md:pb-8">
-      <div className="mt-2 flex flex-col gap-3 border-t border-[#cfd4dc]/40 pt-2.5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+    <footer className="relative z-10 mt-10 w-full px-4 pt-2 text-[13px] text-[var(--muted)] sm:mt-20 sm:px-6 pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-8">
+      <div className="mt-1 flex flex-col gap-2 border-t border-[#cfd4dc]/40 pt-2 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
         <span className="shrink-0 self-start sm:self-end">© 2026 Amogh Nagaraj. All rights reserved.</span>
         <div className="flex flex-col items-start gap-2 sm:items-end">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <a href="https://github.com/AmoghArakere" target="_blank" rel="noreferrer" className="!no-underline hover:!no-underline">
               GitHub
             </a>

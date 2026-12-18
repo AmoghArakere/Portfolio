@@ -15,7 +15,6 @@ type TechMarqueeItem = {
 };
 
 const DEFAULT_ITEMS: TechMarqueeItem[] = [
-  { iconSlug: "react", iconColor: "61DAFB", label: "React" },
   { iconSlug: "go", iconColor: "00ADD8", label: "Go" },
   { iconSlug: "docker", iconColor: "2496ED", label: "Docker" },
   { iconSlug: "postgresql", iconColor: "4169E1", label: "PostgreSQL" },
@@ -24,7 +23,7 @@ const DEFAULT_ITEMS: TechMarqueeItem[] = [
   { iconSlug: "dotnet", iconColor: "512BD4", label: ".NET Core" },
   { iconSlug: "swift", iconColor: "F05138", label: "Swift" },
   { iconSlug: "swift", iconColor: "0A84FF", label: "SwiftUI" },
-  { iconSlug: "python", iconColor: "3776AB", label: "Python" },
+  { iconSlug: "servicenow", iconColor: "81B5A1", label: "ServiceNow" },
   { iconSlug: "claude", iconColor: "D97757", label: "Claude", localIcon: "/tech/claude.png" },
   { iconSlug: "cursor", iconColor: "FFFFFF", label: "Cursor", invertInLight: true },
   { iconSlug: "wisprflow", iconColor: "FFFFFF", label: "WisprFlow", localIcon: "/tech/wisprflow.png" },

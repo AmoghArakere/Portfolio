@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "id": "7e614d96-be5b-4e81-8a41-8c1549d11e1d",
+      "createdAt": "2026-12-15T11:19:34.871Z",
+      "date": "2026-12-15",
+      "type": "watched",
+      "title": "Networking basics",
+      "url": "https://youtu.be/ejzVUectnc4"
+    },
+    {
       "id": "79ca3508-71dc-4882-b0f4-f336bbd15d10",
       "createdAt": "2026-11-02T15:20:59.871Z",
       "date": "2026-11-02",
@@ -23,14 +31,6 @@
       "type": "read",
       "title": "Closed-Loop Cooling Explained",
       "url": "https://about.fb.com/news/2026/08/closed-loop-cooling-explained-the-plumbing-behind-metas-ai/"
-    },
-    {
-      "id": "5bca24be-d3a2-42ca-be42-aa291cad09cd",
-      "createdAt": "2026-09-17T11:09:52.399Z",
-      "date": "2026-09-17",
-      "type": "building",
-      "title": "xUnit : Unit Testing Framework",
-      "detail": "Explored xUnit and created a small project to practice writing and running unit tests in .NET."
     },
     {
       "id": "dfe13c49-4e08-4cd0-b5e0-2154e96f68f7",

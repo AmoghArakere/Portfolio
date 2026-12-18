@@ -31,34 +31,34 @@ export default function HiExperienceCard({ company, role, period, location, role
           <div className="space-y-2">
             <p className="text-lg font-semibold text-[var(--text)]">{company}</p>
             {roles.map((entry, idx) => (
-              <div key={`${entry.title}-${entry.period}`} className="flex min-w-0 items-start gap-3">
-                <div className="mt-1 flex w-3 flex-col items-center">
+              <div key={`${entry.title}-${entry.period}`} className="flex min-w-0 items-start gap-2.5 sm:gap-3">
+                <div className="mt-1 flex w-3 shrink-0 flex-col items-center">
                   <span className="h-2.5 w-2.5 rounded-full bg-[var(--muted)]/70" />
                   {idx < roles.length - 1 ? (
                     <span className="mt-1 h-10 w-px bg-[var(--muted)]/30" />
                   ) : null}
                 </div>
-                <div className="flex min-w-0 flex-1 items-start justify-between gap-3">
-                  <p className="min-w-0 pr-2 text-base font-semibold leading-snug text-[var(--text)]">{entry.title}</p>
-                  <div className="w-36 shrink-0 text-center">
-                    <p className="whitespace-nowrap text-sm text-[var(--muted)]">{entry.period}</p>
-                    <p className="whitespace-nowrap text-sm text-[var(--muted)]">{entry.location}</p>
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+                  <p className="min-w-0 text-[15px] font-semibold leading-snug text-[var(--text)] sm:pr-2 sm:text-base">
+                    {entry.title}
+                  </p>
+                  <div className="min-w-0 sm:w-40 sm:shrink-0 sm:text-right">
+                    <p className="text-xs text-[var(--muted)] sm:text-sm">{entry.period}</p>
+                    <p className="text-xs text-[var(--muted)] sm:text-sm">{entry.location}</p>
                   </div>
                 </div>
               </div>
             ))}
           </div>
         ) : role ? (
-          <div className="flex min-w-0 items-start justify-between gap-3">
+          <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
             <div className="min-w-0">
               <p className="text-lg font-semibold text-[var(--text)]">{company}</p>
-              <p className="mt-1 text-sm font-semibold text-[var(--muted)]">
-                {role}
-              </p>
+              <p className="mt-1 text-sm font-semibold text-[var(--muted)]">{role}</p>
             </div>
-            <div className="w-36 shrink-0 text-center">
-              <p className="whitespace-nowrap text-sm text-[var(--muted)]">{period}</p>
-              <p className="whitespace-nowrap text-sm text-[var(--muted)]">{location}</p>
+            <div className="min-w-0 sm:w-40 sm:shrink-0 sm:text-right">
+              <p className="text-xs text-[var(--muted)] sm:text-sm">{period}</p>
+              <p className="text-xs text-[var(--muted)] sm:text-sm">{location}</p>
             </div>
           </div>
         ) : null}
